@@ -1,0 +1,31 @@
+{
+  "name": "@media-hub/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Media Hub for Windows",
+  "author": "Media Hub",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "node scripts/build-electron.mjs && concurrently -k -n vite,electron \"vite\" \"wait-on http://localhost:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "build": "vite build && node scripts/build-electron.mjs",
+    "dist": "npm run build && electron-builder --win portable --x64 --publish never",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit"
+  },
+  "devDependencies": {
+    "@media-hub/core": "*",
+    "@media-hub/ui": "*",
+    "@vitejs/plugin-react": "4.3.4",
+    "autoprefixer": "10.4.20",
+    "concurrently": "9.1.0",
+    "cross-env": "7.0.3",
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8",
+    "esbuild": "0.24.0",
+    "postcss": "8.4.49",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tailwindcss": "3.4.15",
+    "vite": "5.4.11",
+    "wait-on": "8.0.1"
+  }
+}

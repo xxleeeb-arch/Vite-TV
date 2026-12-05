@@ -1,0 +1,16 @@
+appId: com.mediahub.desktop
+productName: Media Hub
+asar: true
+directories:
+  output: release
+files:
+  - dist/**
+  - dist-electron/**
+  - package.json
+win:
+  target:
+    - target: portable
+      arch:
+        - x64
+  artifactName: ${productName}-${version}-portable.exe
+  signAndEditExecutable: false

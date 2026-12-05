@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-electron
+release
+*.log
+.DS_Store
+apps/tv/android/.gradle
+apps/tv/android/build
+apps/tv/android/app/build
+apps/tv/android/local.properties
+apps/tv/android/capacitor-cordova-android-plugins
+.test-out

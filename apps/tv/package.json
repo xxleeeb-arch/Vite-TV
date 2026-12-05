@@ -1,0 +1,29 @@
+{
+  "name": "@media-hub/tv",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "android:prepare": "node scripts/prepare-android.mjs",
+    "apk:debug": "npm run build && node scripts/prepare-android.mjs && node scripts/build-apk.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.1.2",
+    "@capacitor/app": "6.0.2",
+    "@capacitor/core": "6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.1.2",
+    "@media-hub/core": "*",
+    "@media-hub/ui": "*",
+    "@vitejs/plugin-react": "4.3.4",
+    "autoprefixer": "10.4.20",
+    "postcss": "8.4.49",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tailwindcss": "3.4.15",
+    "vite": "5.4.11"
+  }
+}
