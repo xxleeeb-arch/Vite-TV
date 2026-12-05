@@ -17,15 +17,27 @@ jobs:
         with:
           node-version: 20
 
+      - name: Disable Defender real-time scanning
+        shell: pwsh
+        continue-on-error: true
+        run: Set-MpPreference -DisableRealtimeMonitoring $true
+
       - name: Install dependencies
         shell: bash
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
 
+      - name: Check electron-builder binaries
+        shell: bash
+        run: |
+          ls -la node_modules/app-builder-bin/win/x64 || true
+          ls apps/desktop
+
       - name: Build portable exe
         run: npm run dist -w @media-hub/desktop
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
+          DEBUG: electron-builder
 
       - uses: actions/upload-artifact@v4
         with:
@@ -43,7 +55,7 @@ jobs:
         with:
           node-version: 20
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17

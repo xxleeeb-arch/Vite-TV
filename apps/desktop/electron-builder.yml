@@ -1,6 +1,9 @@
 appId: com.mediahub.desktop
 productName: Media Hub
 asar: true
+npmRebuild: false
+nodeGypRebuild: false
+buildDependenciesFromSource: false
 directories:
   output: release
 files:
